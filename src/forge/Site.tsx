@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { avatarState, gsap, onIntro, ScrollTrigger } from "./store";
 import { useSmoothScroll } from "./useSmoothScroll";
 import Loader from "./Loader";
+import CityBackdrop from "./CityBackdrop";
 import Cursor from "./Cursor";
 import SocialRail from "./SocialRail";
 import AvatarInteraction from "./AvatarInteraction";
@@ -27,16 +28,27 @@ const useAvatarChoreography = () => {
     );
 
     const mm = gsap.matchMedia();
-    const setActive = () => {
-      avatarState.active = avatarState.exit < 0.999;
+    // further down he tags along as a small companion, swinging to a new spot per section
+    const companionStops = (sections: string[]) => {
+      avatarState.stops = sections.map(() => 0);
+      sections.forEach((trigger, i) => {
+        ScrollTrigger.create({
+          trigger,
+          start: "top 80%",
+          end: "top 20%",
+          onUpdate: (self) => (avatarState.stops[i] = self.progress),
+          onRefresh: (self) => (avatarState.stops[i] = self.progress),
+        });
+      });
     };
+    const later = ["#research", ".journey", "#projects", "#skills", "#contact"];
     mm.add("(min-width: 1025px)", () => {
       gsap.to(avatarState, {
         about: 1,
         ease: "none",
         scrollTrigger: { trigger: "#about", start: "top bottom", end: "top 15%", scrub: true },
       });
-      // sit down at the desk while the studio chapter scrolls in
+      // land on the rooftop ledge while the studio chapter scrolls in
       gsap.to(avatarState, {
         desk: 1,
         ease: "none",
@@ -45,18 +57,18 @@ const useAvatarChoreography = () => {
       gsap.to(avatarState, {
         exit: 1,
         ease: "none",
-        onUpdate: setActive,
         scrollTrigger: { trigger: "#studio", start: "bottom bottom", end: "bottom top", scrub: true },
       });
+      companionStops(later);
     });
     mm.add("(max-width: 1024px)", () => {
       avatarState.about = 0;
       gsap.to(avatarState, {
         exit: 1,
         ease: "none",
-        onUpdate: setActive,
         scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true },
       });
+      companionStops(["#studio", ".wid", ...later]);
     });
 
     return () => {
@@ -84,6 +96,7 @@ const Site = () => {
       <Cursor />
       <div className="grain" aria-hidden="true" />
       <div className="bg-glow" aria-hidden="true" />
+      <CityBackdrop />
       <Suspense fallback={null}>
         <AvatarScene />
       </Suspense>

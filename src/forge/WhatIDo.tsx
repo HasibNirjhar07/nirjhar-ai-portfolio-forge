@@ -65,8 +65,8 @@ const WhatIDo = () => {
             <i className="corner br" />
             <div className="wid-top">
               <span className="mono">{s.index}</span>
-              <span className="wid-jp" lang="ja">
-                {s.jp}
+              <span className="wid-sfx" aria-hidden="true">
+                {s.sfx}
               </span>
             </div>
             <div className="wid-media" aria-hidden="true">

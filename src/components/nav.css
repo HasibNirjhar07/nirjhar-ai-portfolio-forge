@@ -5,15 +5,15 @@
    ========================================================================= */
 
 .nv {
-  --nv-ink: #eeecf7;
-  --nv-muted: #a29dbb;
+  --nv-ink: #eff2fb;
+  --nv-muted: #a1a9c2;
   --nv-glass: rgba(18, 15, 30, 0.55);
   --nv-glass-strong: rgba(18, 15, 30, 0.78);
   --nv-line: rgba(255, 255, 255, 0.1);
-  --nv-accent: #9b87f5;
-  --nv-accent-2: #38e1ff;
-  --nv-panel: #0d0b15;
-  --nv-mark-bg: #14111f;
+  --nv-accent: #f0283c;
+  --nv-accent-2: #4a93ff;
+  --nv-panel: #0a0e19;
+  --nv-mark-bg: #111729;
   --nv-ease: cubic-bezier(0.19, 1, 0.22, 1);
 }
 .light .nv {
@@ -22,8 +22,8 @@
   --nv-glass: rgba(255, 253, 248, 0.6);
   --nv-glass-strong: rgba(255, 253, 248, 0.85);
   --nv-line: rgba(20, 17, 29, 0.1);
-  --nv-accent: #6a4cf5;
-  --nv-accent-2: #0891b2;
+  --nv-accent: #c8102e;
+  --nv-accent-2: #1d4ed8;
   --nv-panel: #f6f3ec;
   --nv-mark-bg: #ffffff;
 }

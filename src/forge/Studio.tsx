@@ -4,7 +4,7 @@ import { studio } from "./data";
 
 /**
  * Scroll chapter between About and What I Do. The section is tall with a
- * sticky stage; while it scrolls past, the 3D avatar sits down at a desk
+ * sticky stage; while it scrolls past, Spider-Man lands on a rooftop ledge
  * (driven from Site) and this copy + terminal play out alongside.
  */
 const Studio = () => {

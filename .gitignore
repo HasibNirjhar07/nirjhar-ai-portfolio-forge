@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# 3D source files (~950 MB); the site ships public/models/*.glb
+/spiderman
+
+# font source archive; the site ships public/fonts
+/mightyspidey-font.zip

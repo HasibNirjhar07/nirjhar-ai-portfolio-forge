@@ -114,7 +114,7 @@ const Navbar = () => {
   const { hidden, scrolled } = useHideOnScroll();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const ink = theme === 'light' ? '#14111d' : '#eeecf7';
+  const ink = theme === 'light' ? '#14111d' : '#eff2fb';
   const collapsed = hidden && !menuOpen;
   const stateClass = `${collapsed ? 'nv-hidden' : ''} ${scrolled ? 'nv-scrolled' : ''} ${menuOpen ? 'nv-open' : ''}`;
 
@@ -125,11 +125,11 @@ const Navbar = () => {
         items={menuItems}
         socialItems={socialItems}
         isFixed={true}
-        colors={theme === 'light' ? ['#cfc4ff', '#9b87f5'] : ['#9b87f5', '#38e1ff']}
+        colors={theme === 'light' ? ['#ffc9cf', '#c8102e'] : ['#f0283c', '#1d4ed8']}
         menuButtonColor={ink}
         openMenuButtonColor={ink}
         changeMenuColorOnOpen={false}
-        accentColor={theme === 'light' ? '#6a4cf5' : '#9b87f5'}
+        accentColor={theme === 'light' ? '#c8102e' : '#f0283c'}
         headerClassName="nv-header"
         onMenuOpen={() => setMenuOpen(true)}
         onMenuClose={() => setMenuOpen(false)}

@@ -88,8 +88,8 @@ const Hero = () => {
             <SplitChars text={profile.firstName} className="line" />
             <SplitChars text={profile.lastName} className="line stroke" />
           </h1>
-          <p className="hero-jp hero-fade" lang="ja">
-            {profile.katakana} <span>— 開発者 · 研究者</span>
+          <p className="hero-tagline hero-fade">
+            {profile.tagline} <span>engineer + researcher</span>
           </p>
           <div className="hero-cta hero-fade">
             <a className="btn-fill" href={profile.resume} download data-cursor="Get it">

@@ -4,7 +4,7 @@ export const profile = {
   firstName: "HASIB",
   lastName: "NIRJHAR",
   fullName: "Hasibul Islam Nirjhar",
-  katakana: "ニルジャル",
+  tagline: "Your friendly neighborhood",
   roles: ["Engineer", "Researcher", "AI Builder", "Designer"],
   location: "Dhaka, Bangladesh",
   timeZone: "Asia/Dhaka",
@@ -34,9 +34,9 @@ export const about = {
   ],
 };
 
-// Looping anime clips for the "What I do" cards, hotlinked from GIPHY (attribution shown in the section).
-const giphy = (id: string) => ({
-  gif: `https://media.giphy.com/media/${id}/giphy.gif`,
+// Looping Spider-Man clips for the "What I do" cards, from GIPHY (attribution shown in the section).
+const giphy = (id: string, file: string) => ({
+  gif: `/gifs/${file}.webp`,
   page: `https://giphy.com/gifs/${id}`,
 });
 
@@ -44,29 +44,29 @@ export const services = [
   {
     index: "01",
     title: "DEVELOP",
-    jp: "開発",
+    sfx: "THWIP!",
     blurb:
       "End-to-end products: typed frontends, resilient APIs and data models that scale past the demo.",
     tags: ["React", "Next.js", "TypeScript", "Node.js", "Express", "MongoDB", "Firebase", "REST"],
-    clip: { ...giphy("mC7M5n4RR3iN2qBoYi"), label: "EP.01 · SHIPPING CODE" },
+    clip: { ...giphy("OCqWD6mIrcMQl5YQUB", "develop"), label: "EP.01 · SHIPPING CODE" },
   },
   {
     index: "02",
     title: "DESIGN",
-    jp: "設計",
+    sfx: "POW!",
     blurb:
       "Interfaces with motion and intent: design systems, micro-interactions and real-time 3D on the web.",
     tags: ["UI/UX", "Tailwind", "GSAP", "Three.js", "Framer Motion", "Figma"],
-    clip: { ...giphy("14ykqngG4rUYpi"), label: "EP.02 · SKETCHING UI" },
+    clip: { ...giphy("pwLEp54PVQNbbAQzrB", "design"), label: "EP.02 · COMIC TIMING" },
   },
   {
     index: "03",
     title: "INTELLIGENCE",
-    jp: "知能",
+    sfx: "ZAP!",
     blurb:
       "Applied machine learning: from notebooks to features users touch, with models that earn their place.",
     tags: ["Python", "TensorFlow", "ML Models", "Data Pipelines", "LLM Apps"],
-    clip: { ...giphy("JYZWs0UkzK2WKBoCUM"), label: "EP.03 · MODEL ONLINE" },
+    clip: { ...giphy("1qErVv5GVUac8uqBJU", "intelligence"), label: "EP.03 · SPIDER-SENSE ONLINE" },
   },
 ];
 
@@ -110,8 +110,7 @@ export const projects = [
     year: "Full Stack",
     description:
       "A social platform for hobbyists to share passions, post, comment, follow and explore. Dual authentication, media uploads and admin reporting.",
-    image:
-      "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1600&auto=format&fit=crop",
+    image: "/projects/hobbyhub.webp",
     tags: ["Node.js", "Express", "MongoDB", "Passport.js"],
     github: "https://github.com/HasibNirjhar07/HobbyHub",
     accent: "#22d3ee",
@@ -133,15 +132,15 @@ export const projects = [
     year: "Mobile",
     description:
       "Connects people in need with nearby volunteers. Live tracking, location-based requests and a backend built to scale.",
-    image:
-      "https://images.unsplash.com/photo-1559027615-cd4628902d4a?q=80&w=1600&auto=format&fit=crop",
+    image: "/projects/shahajjo.webp",
     tags: ["React Native", "Firebase", "Google Maps API"],
     github: "https://github.com/hasin023/shahajjo",
     accent: "#34d399",
   },
 ];
 
-const devicon = (path: string) => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${path}`;
+/** Logos from devicon (MIT), served locally. */
+const devicon = (name: string) => `/icons/${name}.svg`;
 
 export type TechCategory = "frontend" | "backend" | "ai" | "languages" | "tools";
 
@@ -162,22 +161,22 @@ export const techStack: {
   tags: TechCategory[];
   mono?: boolean;
 }[] = [
-  { name: "React", icon: devicon("react/react-original.svg"), color: "#61dafb", tags: ["frontend"] },
-  { name: "Next.js", icon: devicon("nextjs/nextjs-original.svg"), color: "#9b87f5", tags: ["frontend", "backend"], mono: true },
-  { name: "TypeScript", icon: devicon("typescript/typescript-original.svg"), color: "#3178c6", tags: ["languages", "frontend"] },
-  { name: "JavaScript", icon: devicon("javascript/javascript-original.svg"), color: "#f7df1e", tags: ["languages", "frontend"] },
-  { name: "Node.js", icon: devicon("nodejs/nodejs-original.svg"), color: "#5fa04e", tags: ["backend"] },
-  { name: "Express", icon: devicon("express/express-original.svg"), color: "#a3a3b5", tags: ["backend"], mono: true },
-  { name: "MongoDB", icon: devicon("mongodb/mongodb-original.svg"), color: "#47a248", tags: ["backend"] },
-  { name: "Firebase", icon: devicon("firebase/firebase-original.svg"), color: "#ffca28", tags: ["backend", "tools"] },
-  { name: "Tailwind", icon: devicon("tailwindcss/tailwindcss-original.svg"), color: "#38bdf8", tags: ["frontend"] },
-  { name: "Python", icon: devicon("python/python-original.svg"), color: "#4b8bbe", tags: ["languages", "ai"] },
-  { name: "TensorFlow", icon: devicon("tensorflow/tensorflow-original.svg"), color: "#ff6f00", tags: ["ai"] },
-  { name: "Three.js", icon: devicon("threejs/threejs-original.svg"), color: "#38e1ff", tags: ["frontend"], mono: true },
-  { name: "Java", icon: devicon("java/java-original.svg"), color: "#f89820", tags: ["languages"] },
-  { name: "C++", icon: devicon("cplusplus/cplusplus-original.svg"), color: "#659ad2", tags: ["languages"] },
-  { name: "C#", icon: devicon("csharp/csharp-original.svg"), color: "#9b4f96", tags: ["languages"] },
-  { name: "Git", icon: devicon("git/git-original.svg"), color: "#f05032", tags: ["tools"] },
+  { name: "React", icon: devicon("react"), color: "#61dafb", tags: ["frontend"] },
+  { name: "Next.js", icon: devicon("nextjs"), color: "#ff4d5e", tags: ["frontend", "backend"], mono: true },
+  { name: "TypeScript", icon: devicon("typescript"), color: "#3178c6", tags: ["languages", "frontend"] },
+  { name: "JavaScript", icon: devicon("javascript"), color: "#f7df1e", tags: ["languages", "frontend"] },
+  { name: "Node.js", icon: devicon("nodejs"), color: "#5fa04e", tags: ["backend"] },
+  { name: "Express", icon: devicon("express"), color: "#a3a3b5", tags: ["backend"], mono: true },
+  { name: "MongoDB", icon: devicon("mongodb"), color: "#47a248", tags: ["backend"] },
+  { name: "Firebase", icon: devicon("firebase"), color: "#ffca28", tags: ["backend", "tools"] },
+  { name: "Tailwind", icon: devicon("tailwindcss"), color: "#38bdf8", tags: ["frontend"] },
+  { name: "Python", icon: devicon("python"), color: "#4b8bbe", tags: ["languages", "ai"] },
+  { name: "TensorFlow", icon: devicon("tensorflow"), color: "#ff6f00", tags: ["ai"] },
+  { name: "Three.js", icon: devicon("threejs"), color: "#4f8dff", tags: ["frontend"], mono: true },
+  { name: "Java", icon: devicon("java"), color: "#f89820", tags: ["languages"] },
+  { name: "C++", icon: devicon("cplusplus"), color: "#659ad2", tags: ["languages"] },
+  { name: "C#", icon: devicon("csharp"), color: "#9b4f96", tags: ["languages"] },
+  { name: "Git", icon: devicon("git"), color: "#f05032", tags: ["tools"] },
 ];
 
 export const research = {

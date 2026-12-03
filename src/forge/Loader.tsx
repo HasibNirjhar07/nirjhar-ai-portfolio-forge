@@ -64,7 +64,7 @@ const Loader = () => {
           ))}
         </div>
         <div className="ld-meta">
-          <span>{profile.katakana}</span>
+          <span>{profile.tagline}</span>
           <span>Portfolio © {new Date().getFullYear()}</span>
         </div>
         <div className="ld-count">

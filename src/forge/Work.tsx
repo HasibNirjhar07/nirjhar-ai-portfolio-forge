@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { gsap } from "./store";
+import { avatarState, gsap } from "./store";
 import { projects, socials } from "./data";
 
 const Work = () => {
@@ -21,7 +21,10 @@ const Work = () => {
           pin: true,
           scrub: 1,
           invalidateOnRefresh: true,
-          onUpdate: (self) => gsap.set(".work-progress span", { scaleX: self.progress }),
+          onUpdate: (self) => {
+            gsap.set(".work-progress span", { scaleX: self.progress });
+            avatarState.work = self.progress; // Spider-Man crawls along with it
+          },
         },
       });
       // images wipe open as they travel in, titles rise

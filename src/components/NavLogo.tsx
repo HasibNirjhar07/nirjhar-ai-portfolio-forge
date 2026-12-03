@@ -10,9 +10,9 @@ const NavLogo = () => (
       <svg viewBox="0 0 40 40" width="40" height="40">
         <defs>
           <linearGradient id="nv-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#b9a8ff" />
-            <stop offset="0.55" stopColor="#9b87f5" />
-            <stop offset="1" stopColor="#38e1ff" />
+            <stop offset="0" stopColor="#ff7a86" />
+            <stop offset="0.55" stopColor="#f0283c" />
+            <stop offset="1" stopColor="#4a93ff" />
           </linearGradient>
         </defs>
         <rect className="nv-mark-bg" x="1" y="1" width="38" height="38" rx="12" />

@@ -7,12 +7,6 @@ export default defineConfig(() => ({
   server: {
     host: "::",
     port: 8080,
-    proxy: {
-      '/api': {
-        target: 'http://localhost:3000', // Your API server URL
-        changeOrigin: true,
-      }
-    }
   },
   // lovable-tagger was removed: its data-lov-* props crash React Three Fiber.
   plugins: [react()],

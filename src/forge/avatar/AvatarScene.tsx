@@ -1,31 +1,30 @@
-import { Suspense, useEffect, useState } from "react";
+import { Component, Suspense, useEffect, useState, type ReactNode } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { PerformanceMonitor } from "@react-three/drei";
+import { PerformanceMonitor, useGLTF } from "@react-three/drei";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import { useTheme } from "@/context/ThemeContext";
-import { AnimeAvatar } from "./AnimeAvatar";
+import { modelUrl, type Palette } from "./model";
+import { SpiderMan } from "./SpiderMan";
 import { avatarState, markSceneReady, pointer } from "../store";
 
-const palettes = {
-  dark: {
-    skin: "#ffe3d3",
-    hair: "#2a2050",
-    hoodie: "#262038",
-    hoodieDark: "#1a1528",
-    outline: "#07050d",
-    glowA: "#9b87f5",
-    glowB: "#38e1ff",
-  },
-  light: {
-    skin: "#ffe6d8",
-    hair: "#2d2357",
-    hoodie: "#efeaff",
-    hoodieDark: "#d8cffc",
-    outline: "#1a1330",
-    glowA: "#7c5cff",
-    glowB: "#0ea5e9",
-  },
+const palettes: Record<"dark" | "light", Palette> = {
+  dark: { key: "#fff4ea", rimA: "#ff3347", rimB: "#3f7dff", stone: "#0f1526", stoneTrim: "#1a2238", web: "#eef3ff" },
+  light: { key: "#ffffff", rimA: "#ff6b78", rimB: "#6ea0ff", stone: "#6f685c", stoneTrim: "#857d6f", web: "#5b6479" },
 };
+
+/** If the model can't load (offline, blocked), the page carries on without it. */
+class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    markSceneReady();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 /**
  * Phones and tablets get a lighter pipeline: no post-processing (native MSAA
@@ -34,6 +33,9 @@ const palettes = {
 const isLite = () =>
   window.matchMedia("(max-width: 1024px), (pointer: coarse)").matches ||
   (navigator.hardwareConcurrency ?? 8) <= 4;
+
+// start the download with this chunk instead of waiting for the canvas to mount
+useGLTF.preload(modelUrl(isLite()), false, true);
 
 /**
  * Drives a `frameloop="demand"` canvas at a fixed rate, so 120/144Hz screens
@@ -60,7 +62,7 @@ const FrameCap = ({ fps }: { fps: number }) => {
 const AvatarScene = () => {
   const { theme } = useTheme();
   const dark = theme === "dark";
-  const [active, setActive] = useState(true);
+  const [companion, setCompanion] = useState(false);
   const [lite] = useState(isLite);
   const maxDpr = lite ? 1.25 : 1.5;
   const [dpr, setDpr] = useState(maxDpr);
@@ -72,13 +74,13 @@ const AvatarScene = () => {
     };
     window.addEventListener("pointermove", move, { passive: true });
 
-    // Pause rendering while the avatar is scrolled out of view.
+    // as the companion he is drawn above the sections instead of behind them
     let raf = 0;
-    let last = avatarState.active;
+    let last = avatarState.companion;
     const poll = () => {
-      if (avatarState.active !== last) {
-        last = avatarState.active;
-        setActive(last);
+      if (avatarState.companion !== last) {
+        last = avatarState.companion;
+        setCompanion(last);
       }
       raf = requestAnimationFrame(poll);
     };
@@ -90,22 +92,17 @@ const AvatarScene = () => {
   }, []);
 
   return (
-    <div className="avatar-stage" aria-hidden="true" style={{ visibility: active ? "visible" : "hidden" }}>
+    <div className={`avatar-stage${companion ? " is-companion" : ""}`} aria-hidden="true">
       <Canvas
-        frameloop={active ? "demand" : "never"}
+        frameloop="demand"
         dpr={dpr}
         camera={{ position: [0, 0.5, 8.5], fov: 28 }}
         // the composer does its own multisampling on desktop, so the default
         // framebuffer only needs MSAA when there is no composer
         gl={{ antialias: lite, alpha: true, powerPreference: "high-performance", stencil: false }}
-        onCreated={({ camera, gl, scene }) => {
-          camera.lookAt(0, 0.5, 0);
-          // compile shaders up front, then signal the loader after a real frame
-          requestAnimationFrame(() => {
-            gl.compile(scene, camera);
-            requestAnimationFrame(() => requestAnimationFrame(markSceneReady));
-          });
-        }}
+        // no tone mapping, so the suit colours match with and without the composer
+        flat
+        onCreated={({ camera }) => camera.lookAt(0, 0.5, 0)}
       >
         <FrameCap fps={lite ? 30 : 60} />
         {/* step resolution down if the GPU can't keep up, back up when it can */}
@@ -117,11 +114,13 @@ const AvatarScene = () => {
           onFallback={() => setDpr(1)}
         />
         <Suspense fallback={null}>
-          <AnimeAvatar palette={dark ? palettes.dark : palettes.light} dark={dark} lite={lite} />
+          <SceneBoundary>
+            <SpiderMan palette={dark ? palettes.dark : palettes.light} dark={dark} lite={lite} />
+          </SceneBoundary>
         </Suspense>
         {!lite && (
           <EffectComposer multisampling={2}>
-            <Bloom mipmapBlur intensity={dark ? 1.1 : 0.55} luminanceThreshold={1} luminanceSmoothing={0.2} />
+            <Bloom mipmapBlur intensity={dark ? 0.6 : 0.3} luminanceThreshold={1} luminanceSmoothing={0.2} />
           </EffectComposer>
         )}
       </Canvas>

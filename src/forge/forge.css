@@ -2,23 +2,38 @@
    Forge — portfolio design system
    ========================================================================= */
 
+/* Mightyspidey by Joannavu (freeware, non-commercial): fontspace.com/mightyspidey-font-f32484
+   Letters, digits and . ! - only; other punctuation falls through to the next family. */
+@font-face {
+  font-family: "Mightyspidey";
+  src: url("/fonts/mightyspidey.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  size-adjust: 66%; /* very wide letters; matches the width of the body display face */
+  unicode-range: U+0021, U+002D-002E, U+0030-0039, U+0041-005A, U+0061-007A;
+}
+
 .forge {
-  --bg: #08070d;
-  --bg-2: #0f0d18;
-  --bg-3: #161325;
-  --fg: #eeecf7;
-  --muted: #8f8aa8;
+  --bg: #06080f;
+  --bg-2: #0c101c;
+  --bg-3: #131a2e;
+  --fg: #eff2fb;
+  --muted: #8e96b0;
   --line: rgba(255, 255, 255, 0.1);
-  --accent: #9b87f5;
-  --accent-2: #38e1ff;
-  --accent-ink: #0b0814;
-  --glow: rgba(155, 135, 245, 0.35);
+  --accent: #f0283c;
+  --accent-2: #4a93ff;
+  --accent-ink: #ffffff;
+  --glow: rgba(240, 40, 60, 0.28);
+  --city: url("/city/night.webp");
+  --city-sm: url("/city/night-sm.webp");
+  --silk: rgba(220, 230, 255, 0.16);
   --card: rgba(255, 255, 255, 0.03);
 
   --f-display: "Syne", "Inter", sans-serif;
   --f-body: "Inter", system-ui, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, monospace;
-  --f-jp: "Noto Sans JP", sans-serif;
+  --f-hero: "Mightyspidey", "Bangers", "Syne", sans-serif;
+  --f-comic: "Bangers", "Syne", sans-serif;
 
   --pad: clamp(20px, 5vw, 96px);
   --ease: cubic-bezier(0.19, 1, 0.22, 1);
@@ -37,10 +52,13 @@
   --fg: #14111d;
   --muted: #6b6578;
   --line: rgba(20, 17, 29, 0.12);
-  --accent: #6a4cf5;
-  --accent-2: #0891b2;
+  --accent: #c8102e;
+  --accent-2: #1d4ed8;
   --accent-ink: #ffffff;
-  --glow: rgba(106, 76, 245, 0.22);
+  --glow: rgba(200, 16, 46, 0.16);
+  --city: url("/city/day.webp");
+  --city-sm: url("/city/day-sm.webp");
+  --silk: rgba(20, 17, 29, 0.18);
   --card: rgba(255, 255, 255, 0.55);
 }
 
@@ -66,7 +84,7 @@ html.lenis * {
 }
 
 body:has(.forge) {
-  background: var(--bg, #08070d);
+  background: var(--bg, #06080f);
 }
 .light body:has(.forge) {
   background: #f3f0e8 !important;
@@ -93,6 +111,12 @@ body:has(.forge) {
   border-color: var(--line) !important;
   box-shadow: none !important;
 }
+/* these sections must stay opaque so the city backdrop does not show through */
+.light .forge #projects,
+.light .forge #skills,
+.light .forge #contact {
+  background-color: var(--bg) !important;
+}
 .light .forge #contact a:hover {
   background-color: transparent !important;
 }
@@ -115,10 +139,11 @@ body:has(.forge) {
 }
 
 .display {
-  font-family: var(--f-display);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 0.92;
+  font-family: var(--f-hero);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  word-spacing: 0.22em;
+  line-height: 0.76;
   text-transform: uppercase;
 }
 
@@ -131,8 +156,9 @@ body:has(.forge) {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
+  /* room for the slanted, overlapping strokes */
+  padding: 0.12em 0.16em 0.12em 0.08em;
+  margin: -0.12em -0.16em -0.12em -0.08em;
 }
 .ch {
   display: inline-block;
@@ -229,14 +255,65 @@ body:has(.forge) {
   pointer-events: none;
   background:
     radial-gradient(40vw 40vw at 75% 40%, var(--glow), transparent 70%),
-    radial-gradient(30vw 30vw at 10% 90%, rgba(56, 225, 255, 0.08), transparent 70%);
+    radial-gradient(30vw 30vw at 10% 90%, rgba(74, 147, 255, 0.1), transparent 70%);
 }
 
+/* city behind the character */
+.city {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.city-photo {
+  position: absolute;
+  inset: -2% -4% -20%;
+  background: var(--city) 50% 0 / cover no-repeat;
+  will-change: transform;
+}
+/* keeps the copy readable and settles the photo into the page colour */
+.city-haze {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(6, 8, 15, 0.82), rgba(6, 8, 15, 0.42) 38%, rgba(6, 8, 15, 0.2) 60%, rgba(6, 8, 15, 0.62)),
+    linear-gradient(rgba(6, 8, 15, 0.5), transparent 24%, transparent 62%, rgba(6, 8, 15, 0.8));
+}
+.light .city-haze {
+  background:
+    linear-gradient(90deg, rgba(255, 240, 214, 0.74), rgba(255, 238, 208, 0.34) 40%, rgba(255, 238, 208, 0.06) 56%, rgba(255, 240, 214, 0.66)),
+    linear-gradient(rgba(255, 244, 224, 0.3), transparent 22%, transparent 82%, rgba(243, 240, 232, 0.7));
+}
+@media (max-width: 1024px) {
+  .city-photo {
+    background-image: var(--city-sm);
+  }
+}
+.city-web {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(34vw, 420px);
+  transform: scaleX(-1);
+  -webkit-mask: radial-gradient(circle at 0 0, #000 35%, transparent 95%);
+  mask: radial-gradient(circle at 0 0, #000 35%, transparent 95%);
+}
+.city-web path {
+  stroke: var(--silk);
+  stroke-width: 1px;
+}
 .avatar-stage {
   position: fixed;
   inset: 0;
   z-index: 1;
   pointer-events: none;
+}
+.avatar-stage.is-companion {
+  z-index: 20;
+}
+.avatar-stage.is-companion * {
+  pointer-events: none !important;
 }
 
 .forge-main {
@@ -264,14 +341,16 @@ body:has(.forge) {
   place-items: center;
 }
 .ld-name {
-  font-family: var(--f-display);
-  font-weight: 800;
-  font-size: clamp(3.2rem, 13vw, 12rem);
-  letter-spacing: -0.04em;
-  line-height: 1;
+  font-family: var(--f-hero);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 13vw, 12rem);
+  letter-spacing: 0;
+  line-height: 1.1;
   display: flex;
 }
 .ld-letter {
+  padding: 0.12em 0.22em 0.1em 0.14em;
+  margin: -0.12em -0.22em -0.1em -0.14em;
   display: inline-block;
   background: linear-gradient(180deg, var(--fg) 30%, var(--accent));
   -webkit-background-clip: text;
@@ -291,7 +370,9 @@ body:has(.forge) {
   letter-spacing: 0.1em;
 }
 .ld-meta span:first-child {
-  font-family: var(--f-jp);
+  font-family: var(--f-comic);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
   color: var(--accent);
 }
 .ld-count {
@@ -443,9 +524,9 @@ body:has(.forge) {
   line-height: 1.4;
   color: var(--fg);
   background: color-mix(in srgb, var(--bg-2) 95%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border: 2px solid var(--fg);
   border-radius: 14px 14px 4px 14px;
-  box-shadow: 0 12px 40px -12px var(--glow);
+  box-shadow: 5px 5px 0 var(--accent);
   pointer-events: none;
   opacity: 0;
   scale: 0.9;
@@ -551,11 +632,12 @@ body:has(.forge) {
 }
 .hero-name {
   margin: 0;
-  font-family: var(--f-display);
-  font-weight: 800;
-  font-size: clamp(2.8rem, 6.6vw, 7.8rem);
-  line-height: 0.88;
-  letter-spacing: -0.045em;
+  font-family: var(--f-hero);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 5.9vw, 7.2rem);
+  line-height: 0.78;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
 }
 .hero-name .line,
 .ct-line {
@@ -563,30 +645,25 @@ body:has(.forge) {
   white-space: nowrap;
 }
 .stroke .ch {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--fg);
-}
-.hero-name .stroke .ch {
-  -webkit-text-stroke: 2px var(--accent);
-}
-.hero-jp {
-  margin: 1.4rem 0 0;
-  font-family: var(--f-jp);
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: 0.3em;
   color: var(--accent);
 }
-.hero-jp span {
-  color: var(--muted);
-  font-weight: 500;
+.hero-tagline {
+  margin: 1.4rem 0 0;
+  font-family: var(--f-comic);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+.hero-tagline span {
+  color: var(--fg);
 }
 .hero-right {
   justify-self: end;
   text-align: right;
   /* sits beside the avatar's shoulder */
   margin-top: 30vh;
-  width: min(26rem, 100%);
+  width: min(30rem, 100%);
 }
 .hero-kicker {
   margin: 0;
@@ -597,12 +674,13 @@ body:has(.forge) {
 }
 .hero-role {
   position: relative;
+  filter: drop-shadow(0 0 5px var(--bg));
   margin: 0.2rem 0 0;
   height: 1.05em;
   overflow: hidden;
   font-family: var(--f-display);
   font-weight: 800;
-  font-size: clamp(2rem, 2.9vw, 3.3rem);
+  font-size: clamp(1.7rem, 2.3vw, 2.8rem);
   line-height: 1.05;
   letter-spacing: -0.03em;
   text-transform: uppercase;
@@ -616,14 +694,18 @@ body:has(.forge) {
   position: absolute;
   inset: 0 0 auto auto;
   white-space: nowrap;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  /* blue first: the word starts over his red sleeve */
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .hero-blurb {
-  margin: 1.2rem 0 0;
-  color: var(--muted);
+  max-width: 18rem;
+  margin: 1.2rem 0 0 auto;
+  color: color-mix(in srgb, var(--fg) 82%, transparent);
+  /* reads over the suit */
+  text-shadow: 0 0 10px var(--bg), 0 0 22px var(--bg);
   line-height: 1.6;
 }
 .hero-bottom {
@@ -683,6 +765,13 @@ body:has(.forge) {
   50% { transform: scaleY(1); transform-origin: top; }
   51% { transform-origin: bottom; }
   100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+@media (min-width: 1025px) {
+  /* clear of his legs */
+  .hero-scroll {
+    transform: translateX(-4.5rem);
+  }
 }
 
 /* ---------- about ---------- */
@@ -770,9 +859,6 @@ body:has(.forge) {
   margin: 0;
   font-size: clamp(2.8rem, 8vw, 8.5rem);
 }
-.ct-big .stroke .ch {
-  -webkit-text-stroke: 2px var(--accent);
-}
 .wid-grid {
   display: flex;
   gap: 1rem;
@@ -830,16 +916,16 @@ body:has(.forge) {
   justify-content: space-between;
   color: var(--muted);
 }
-.wid-jp {
-  font-family: var(--f-jp);
-  font-weight: 700;
+.wid-sfx {
+  font-family: var(--f-comic);
+  letter-spacing: 0.04em;
   font-size: 2.6rem;
   line-height: 1;
   color: transparent;
   -webkit-text-stroke: 1px var(--line);
   transition: -webkit-text-stroke-color 0.5s;
 }
-.wid-card.is-active .wid-jp {
+.wid-card.is-active .wid-sfx {
   -webkit-text-stroke-color: var(--accent);
 }
 .wid-media {
@@ -867,7 +953,7 @@ body:has(.forge) {
   filter: none;
   transform: scale(1.08);
 }
-/* violet tint that lifts on hover */
+/* red tint that lifts on hover */
 .wid-media::after {
   content: "";
   position: absolute;
@@ -923,7 +1009,7 @@ body:has(.forge) {
 .wid-card h3 {
   position: relative;
   margin: 0;
-  font-family: var(--f-display);
+  font-family: var(--f-hero);
   font-weight: 800;
   font-size: clamp(1.2rem, 1.6vw, 2.2rem);
   letter-spacing: -0.02em;
@@ -1062,6 +1148,9 @@ body:has(.forge) {
   background: var(--accent);
   transform: scale(var(--lit));
 }
+.journey .display em {
+  font-size: 0.68em;
+}
 .jr-text {
   margin: 0;
   color: var(--muted);
@@ -1091,6 +1180,7 @@ body:has(.forge) {
   font-size: clamp(3rem, 6.2vw, 7rem);
 }
 .work-note {
+  margin-top: 1.4rem;
   color: var(--muted);
   line-height: 1.6;
   max-width: 30ch;
@@ -1669,6 +1759,9 @@ body:has(.forge) {
   color: var(--accent-ink);
   box-shadow: 0 12px 40px -12px var(--accent);
 }
+.light .forge .btn-fill {
+  color: var(--accent-ink) !important;
+}
 .btn-fill::before,
 .btn-ghost::before {
   content: "";
@@ -1726,7 +1819,7 @@ body:has(.forge) {
   padding-bottom: 0.08em;
 }
 
-/* ---------- studio (avatar sits at the desk) ---------- */
+/* ---------- studio (perched on the rooftop) ---------- */
 .studio {
   position: relative;
   height: 280vh;
@@ -2228,6 +2321,10 @@ body:has(.forge) {
     grid-template-columns: 1fr;
     padding-top: 0;
   }
+  .hero-blurb {
+    max-width: none;
+    margin-left: 0;
+  }
   .hero-right {
     justify-self: start;
     text-align: left;
@@ -2269,7 +2366,7 @@ body:has(.forge) {
     padding: 1.4rem;
     opacity: 1 !important;
   }
-  .wid-jp {
+  .wid-sfx {
     font-size: 2rem;
   }
   .wid-media {
@@ -2292,7 +2389,7 @@ body:has(.forge) {
   .wid-card.is-inview {
     border-color: color-mix(in srgb, var(--accent) 45%, transparent);
   }
-  .wid-card.is-inview .wid-jp {
+  .wid-card.is-inview .wid-sfx {
     -webkit-text-stroke-color: var(--accent);
   }
   .wid-card h3 {
